@@ -1,0 +1,1103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17233d">
+    <title>CognifyAI | Support Intelligence</title>
+
+    <!-- STYLESHEETS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tickets.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="mobile-sidebar-overlay" id="mobileSidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="appSidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>CognifyAI</h2>
+                <p>Support Intelligence</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="tickets">
+                <span>▤</span>
+                All Tickets
+            </a>
+
+            <a href="#" class="nav-link" data-page="chat">
+                <span>▣</span>
+                Customer Chat
+            </a>
+
+            <a href="#" class="nav-link" data-page="analytics">
+                <span>▥</span>
+                Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">A</div>
+
+            <div class="profile-info">
+                <strong>Admin User</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- MOBILE TOP BAR -->
+        <div class="mobile-topbar">
+            <button type="button"
+                    class="mobile-menu-button"
+                    id="mobileMenuButton"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="appSidebar">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="mobile-brand">
+                <strong>CognifyAI</strong>
+                <small>Support Intelligence</small>
+            </div>
+        </div>
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboard-section" class="page-section active">
+
+            <header class="page-header">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor and manage customer support operations.</p>
+                </div>
+
+                <button class="primary-button" id="openCreateModal">
+                    + Create Ticket
+                </button>
+            </header>
+
+            <!-- DASHBOARD STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Total Tickets</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+                    <h2 id="totalTickets">0</h2>
+                    <p>All customer requests</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Open Tickets</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <h2 id="openTickets">0</h2>
+                    <p>Awaiting processing</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>In Progress</span>
+                        <span class="stat-icon purple">↻</span>
+                    </div>
+                    <h2 id="inProgressTickets">0</h2>
+                    <p>Currently being handled</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Escalated</span>
+                        <span class="stat-icon red">!</span>
+                    </div>
+                    <h2 id="escalatedTickets">0</h2>
+                    <p>Require priority attention</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Negative Sentiment</span>
+                        <span class="stat-icon red">!</span>
+                    </div>
+                    <h2 id="negativeSentimentTickets">0</h2>
+                    <p>Customers expressing dissatisfaction</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>High Urgency</span>
+                        <span class="stat-icon orange">⚡</span>
+                    </div>
+                    <h2 id="highUrgencyTickets">0</h2>
+                    <p>Tickets requiring urgent attention</p>
+                </div>
+
+            </div>
+
+            <!-- RECENT TICKETS -->
+            <div class="content-card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Recent Support Tickets</h2>
+                        <p>Review and manage customer requests.</p>
+                    </div>
+
+                    <button class="secondary-button" id="refreshTickets">
+                        Refresh
+                    </button>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="filters-container">
+
+                    <div class="search-box">
+                        <input type="text"
+                               id="searchInput"
+                               placeholder="Search tickets...">
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Open">Open</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+
+                    <select id="priorityFilter">
+                        <option value="">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Order">Order</option>
+                        <option value="Payment">Payment</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Account">Account</option>
+                        <option value="General">General</option>
+                    </select>
+
+                </div>
+
+                <!-- TICKET TABLE -->
+                <div class="table-container">
+                    <table class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Customer</th>
+                                <th>Subject</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Sentiment</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Team</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ticketsTableBody">
+                            <tr>
+                                <td colspan="10">Loading tickets...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ALL TICKETS PAGE -->
+        <section id="tickets-section" class="page-section">
+
+            <header class="page-header">
+                <div>
+                    <h1>All Support Tickets</h1>
+                    <p>View and manage all customer support requests.</p>
+                </div>
+
+                <button class="primary-button" id="openCreateModalTickets">
+                    + Create Ticket
+                </button>
+            </header>
+
+            <div class="content-card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Ticket Management</h2>
+                        <p>All tickets stored in the CognifyAI database.</p>
+                    </div>
+
+                    <button class="secondary-button" id="refreshAllTickets">
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Customer</th>
+                                <th>Subject</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Sentiment</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Team</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="allTicketsTableBody">
+                            <tr>
+                                <td colspan="10">Loading tickets...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CUSTOMER CHAT PAGE -->
+        <section id="chat-section" class="page-section">
+
+            <header class="page-header">
+                <div>
+                    <h1>Customer Support Chat</h1>
+                    <p>Assist customers using CognifyAI's local Knowledge Base.</p>
+                </div>
+
+                <button type="button"
+                        class="primary-button chat-new-conversation-button"
+                        id="newChatConversationButton">
+                    + New Conversation
+                </button>
+            </header>
+
+            <div class="chat-workspace">
+
+                <!-- CONVERSATION SIDEBAR -->
+                <div class="chat-sidebar content-card">
+
+                    <div class="chat-sidebar-header">
+                        <div>
+                            <h2>Conversations</h2>
+                            <p>Customer conversation history</p>
+                        </div>
+
+                        <button type="button"
+                                class="secondary-button"
+                                id="refreshConversations">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div id="chatConversationList"
+                         class="chat-conversation-list">
+
+                        <div class="chat-empty-state">
+                            <p>No conversations yet.</p>
+                            <small>Create a new conversation to begin.</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CHAT MAIN PANEL -->
+                <div class="chat-main content-card">
+
+                    <!-- EMPTY STATE -->
+                    <div id="chatEmptyState" class="chat-welcome">
+
+                        <div class="chat-welcome-icon">✦</div>
+
+                        <h2>Welcome to Customer Chat</h2>
+
+                        <p>
+                            Start a customer conversation to provide
+                            automated support and Knowledge Base assistance.
+                        </p>
+
+                        <button type="button"
+                                class="primary-button"
+                                id="startFirstChatButton">
+                            Start New Conversation
+                        </button>
+
+                    </div>
+
+                    <!-- ACTIVE CHAT -->
+                    <div id="chatActivePanel"
+                         class="active-chat-panel"
+                         hidden>
+
+                        <div class="active-chat-header">
+
+                            <div class="chat-customer-heading">
+                                <div class="chat-customer-avatar">C</div>
+
+                                <div>
+                                    <h2 id="chatCustomerName">Customer</h2>
+                                    <p id="chatCustomerEmail">
+                                        Customer conversation
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="chat-header-status">
+                                <span id="chatConversationStatus"
+                                      class="chat-status-badge">
+                                    Open
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- LINKED TICKET -->
+                        <div id="chatTicketInfo"
+                             class="chat-linked-ticket"
+                             hidden>
+
+                            <span>Linked Support Ticket</span>
+                            <strong id="chatLinkedTicketId">-</strong>
+
+                        </div>
+
+                        <!-- MESSAGES -->
+                        <div id="chatMessages" class="chat-messages">
+
+                            <div class="chat-empty-state">
+                                <p>No messages yet.</p>
+                                <small>Send a message to start the conversation.</small>
+                            </div>
+
+                        </div>
+
+                        <!-- CHAT COMPOSER -->
+                        <form id="chatMessageForm" class="chat-message-form">
+
+                            <textarea
+                                id="chatMessageInput"
+                                rows="2"
+                                placeholder="Type your customer's message..."
+                                required></textarea>
+
+                            <button type="submit"
+                                    class="primary-button"
+                                    id="sendChatMessageButton">
+                                Send Message
+                            </button>
+
+                        </form>
+
+                        <!-- CHAT ACTIONS -->
+                        <div class="chat-actions">
+
+                            <div>
+                                <p id="chatActionMessage">
+                                    Knowledge Base assistance is available.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                    class="primary-button"
+                                    id="createTicketFromChatButton"
+                                    disabled>
+                                Create Support Ticket
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- NEW CONVERSATION MODAL -->
+            <div id="chatNewConversationModal"
+                 class="modal-overlay">
+
+                <div class="modal">
+
+                    <div class="modal-header">
+                        <div>
+                            <h2>Start a New Conversation</h2>
+                            <p>Enter customer details to begin support.</p>
+                        </div>
+
+                        <button type="button"
+                                class="close-modal"
+                                id="closeNewChatConversationModal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="newChatConversationForm">
+
+                        <div class="form-group">
+                            <label for="newChatCustomerName">
+                                Customer Name
+                            </label>
+
+                            <input type="text"
+                                   id="newChatCustomerName"
+                                   placeholder="Enter customer name"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newChatCustomerEmail">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   id="newChatCustomerEmail"
+                                   placeholder="Enter customer email">
+                        </div>
+
+                        <div class="modal-actions">
+
+                            <button type="button"
+                                    class="secondary-button"
+                                    id="cancelNewChatConversation">
+                                Cancel
+                            </button>
+
+                            <button type="submit"
+                                    class="primary-button">
+                                Start Conversation
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS PAGE -->
+        <section id="analytics-section" class="page-section">
+
+            <header class="page-header">
+                <div>
+                    <h1>Support Analytics</h1>
+                    <p>Understand ticket trends, workload and support performance.</p>
+                </div>
+
+                <button class="secondary-button" id="refreshAnalytics">
+                    Refresh Analytics
+                </button>
+            </header>
+
+            <!-- ANALYTICS STATISTICS -->
+            <div class="stats-grid analytics-stats">
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Total Tickets</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+                    <h2 id="analyticsTotal">0</h2>
+                    <p>Total customer requests</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>High Priority</span>
+                        <span class="stat-icon red">!</span>
+                    </div>
+                    <h2 id="analyticsHigh">0</h2>
+                    <p>High-priority tickets</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Resolved</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="analyticsResolved">0</h2>
+                    <p>Resolved or closed tickets</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Escalated</span>
+                        <span class="stat-icon orange">↗</span>
+                    </div>
+                    <h2 id="analyticsEscalated">0</h2>
+                    <p>Tickets requiring attention</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Negative Sentiment</span>
+                        <span class="stat-icon red">!</span>
+                    </div>
+                    <h2 id="analyticsNegative">0</h2>
+                    <p>Negative customer interactions</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>High Urgency</span>
+                        <span class="stat-icon orange">⚡</span>
+                    </div>
+                    <h2 id="analyticsUrgent">0</h2>
+                    <p>High-urgency requests</p>
+                </div>
+
+            </div>
+
+            <!-- ANALYTICS CHARTS -->
+            <div class="analytics-grid">
+
+                <div class="content-card analytics-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Tickets by Category</h2>
+                            <p>Distribution of customer issues.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="content-card analytics-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Tickets by Priority</h2>
+                            <p>Priority distribution across tickets.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="content-card analytics-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Ticket Status Breakdown</h2>
+                            <p>Current ticket processing status.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="content-card analytics-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Escalation Overview</h2>
+                            <p>Normal versus escalated tickets.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="escalationChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="content-card analytics-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Customer Sentiment</h2>
+                            <p>Distribution of customer sentiment.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="content-card analytics-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Ticket Urgency</h2>
+                            <p>Distribution of urgency levels.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="urgencyChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TEAM WORKLOAD -->
+            <div class="content-card workload-card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Support Team Workload</h2>
+                        <p>Number of tickets assigned to each support team.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>Support Team</th>
+                                <th>Total Tickets</th>
+                                <th>Open</th>
+                                <th>In Progress</th>
+                                <th>Resolved / Closed</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="teamWorkloadBody">
+                            <tr>
+                                <td colspan="5">Analytics data will appear here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- CREATE TICKET MODAL -->
+<div class="modal-overlay" id="createTicketModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Create New Ticket</h2>
+                <p>Enter customer information and issue details.</p>
+            </div>
+
+            <button class="close-modal"
+                    id="closeCreateModal"
+                    type="button">
+                &times;
+            </button>
+        </div>
+
+        <form id="createTicketForm">
+
+            <div class="form-group">
+                <label for="customerName">Customer Name</label>
+                <input type="text"
+                       id="customerName"
+                       name="customer_name"
+                       placeholder="Enter customer name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerEmail">Email Address</label>
+                <input type="email"
+                       id="customerEmail"
+                       name="email"
+                       placeholder="Enter customer email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="ticketSubject">Subject</label>
+                <input type="text"
+                       id="ticketSubject"
+                       name="subject"
+                       placeholder="Enter ticket subject"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="ticketDescription">Description</label>
+                <textarea id="ticketDescription"
+                          name="description"
+                          rows="4"
+                          placeholder="Describe the customer issue..."
+                          required></textarea>
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        id="cancelCreateModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Create Ticket
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- TICKET DETAILS MODAL -->
+<div class="modal-overlay" id="ticketDetailsModal">
+
+    <div class="modal ticket-details-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="detailTicketTitle">Ticket Details</h2>
+                <p id="detailTicketId">Ticket information</p>
+            </div>
+
+            <button class="close-modal"
+                    id="closeTicketDetailsModal"
+                    type="button">
+                &times;
+            </button>
+        </div>
+
+        <div class="ticket-detail-status">
+            <span>Status</span>
+            <span id="detailStatusBadge"
+                  class="status-badge status-open">
+                Open
+            </span>
+        </div>
+
+        <!-- CUSTOMER INFORMATION -->
+        <div class="detail-section">
+            <h3>Customer Information</h3>
+
+            <div class="detail-grid">
+                <div class="detail-field">
+                    <span>Customer Name</span>
+                    <strong id="detailCustomerName">-</strong>
+                </div>
+
+                <div class="detail-field">
+                    <span>Email Address</span>
+                    <strong id="detailCustomerEmail">-</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- ISSUE DETAILS -->
+        <div class="detail-section">
+            <h3>Issue Details</h3>
+
+            <div class="detail-field">
+                <span>Subject</span>
+                <strong id="detailSubject">-</strong>
+            </div>
+
+            <div class="detail-field description-field">
+                <span>Description</span>
+                <p id="detailDescription">-</p>
+            </div>
+        </div>
+
+        <!-- AI SUMMARY -->
+        <div class="ai-summary-panel">
+
+            <div class="ai-summary-heading">
+                <span class="ai-summary-icon">✦</span>
+
+                <div>
+                    <h3>Automated Ticket Summary</h3>
+                    <p>AI-generated ticket summary (Gemini with local fallback)</p>
+                </div>
+            </div>
+
+            <p id="detailAISummary">
+                Ticket summary is not available.
+            </p>
+
+        </div>
+
+        <!-- AGENT ASSIST -->
+        <div class="ai-recommendation-panel">
+
+            <div class="ai-summary-heading">
+                <span class="ai-summary-icon">✧</span>
+
+                <div>
+                    <h3>Agent Assist Recommendations</h3>
+                    <p>AI-powered contextual support guidance (Gemini with local fallback)</p>
+                </div>
+            </div>
+
+            <div id="recommendationPlaceholder">
+                <p>
+                    Generate support recommendations to discover
+                    the next best action for this ticket.
+                </p>
+            </div>
+
+            <div id="recommendationContent" hidden>
+
+                <div class="recommendation-item">
+                    <h4>Recommended Action</h4>
+                    <p id="recommendedAction"></p>
+                </div>
+
+                <div class="recommendation-item">
+                    <h4>Resolution Approach</h4>
+                    <p id="resolutionApproach"></p>
+                </div>
+
+                <div class="recommendation-item">
+                    <h4>Escalation Recommendation</h4>
+                    <p id="escalationRecommendation"></p>
+                </div>
+
+                <div class="recommendation-item knowledge-base-item">
+                    <h4>Knowledge Base Assistance</h4>
+
+                    <p>
+                        <strong>Article:</strong>
+                        <span id="knowledgeBaseTitle"></span>
+                    </p>
+
+                    <p id="knowledgeBaseGuidance"></p>
+
+                    <small>
+                        Source:
+                        <span id="knowledgeBaseSource"></span>
+                    </small>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="primary-button"
+                    id="generateRecommendationButton">
+                ✦ Generate Agent Assist Recommendations
+            </button>
+
+            <p id="recommendationMessage"></p>
+
+        </div>
+
+        <!-- TICKET CLASSIFICATION -->
+        <div class="detail-section">
+
+            <h3>Ticket Intelligence & Classification</h3>
+
+            <div class="detail-grid">
+
+                <div class="detail-field">
+                    <span>Category</span>
+                    <strong id="detailCategory">-</strong>
+                </div>
+
+                <div class="detail-field">
+                    <span>Priority</span>
+                    <strong id="detailPriority">-</strong>
+                </div>
+
+                <div class="detail-field">
+                    <span>Sentiment</span>
+                    <strong id="detailSentiment">-</strong>
+                </div>
+
+                <div class="detail-field">
+                    <span>Urgency</span>
+                    <strong id="detailUrgency">-</strong>
+                </div>
+
+                <div class="detail-field">
+                    <span>Classification Confidence</span>
+                    <strong id="detailConfidence">-</strong>
+                </div>
+
+                <div class="detail-field">
+                    <span>Assigned Team</span>
+                    <strong id="detailAssignedTeam">-</strong>
+                </div>
+
+                <div class="detail-field">
+                    <span>Escalation</span>
+                    <strong id="detailEscalation">-</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- WORKFLOW HISTORY -->
+        <div class="detail-section workflow-history-section">
+
+            <h3>Workflow & Automation History</h3>
+
+            <p class="workflow-history-description">
+                Track automated decisions and support-agent actions
+                performed during the ticket lifecycle.
+            </p>
+
+            <div id="workflowHistoryContainer">
+                <p class="workflow-history-empty">
+                    Workflow history will appear here.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- STATUS UPDATE -->
+        <div class="detail-section status-update-section">
+
+            <h3>Update Ticket Status</h3>
+
+            <div class="status-update-controls">
+
+                <select id="detailStatusSelect">
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Closed">Closed</option>
+                </select>
+
+                <button class="primary-button"
+                        id="updateTicketStatus"
+                        type="button">
+                    Update Status
+                </button>
+
+            </div>
+
+            <p id="statusUpdateMessage"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- COGNIFYAI JAVASCRIPT FILES -->
+<!-- Keep this order because the files depend on shared functions and state. -->
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tickets.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ticket-details.js') }}"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/navigation.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+<!-- MOBILE NAVIGATION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuButton = document.getElementById("mobileMenuButton");
+    const sidebar = document.getElementById("appSidebar");
+    const overlay = document.getElementById("mobileSidebarOverlay");
+    const navigationLinks = document.querySelectorAll(".sidebar-nav .nav-link");
+
+    if (!menuButton || !sidebar || !overlay) {
+        return;
+    }
+
+    function openMobileMenu() {
+        sidebar.classList.add("mobile-sidebar-open");
+        overlay.classList.add("active");
+        menuButton.classList.add("active");
+        menuButton.setAttribute("aria-expanded", "true");
+        document.body.classList.add("mobile-menu-open");
+    }
+
+    function closeMobileMenu() {
+        sidebar.classList.remove("mobile-sidebar-open");
+        overlay.classList.remove("active");
+        menuButton.classList.remove("active");
+        menuButton.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("mobile-menu-open");
+    }
+
+    menuButton.addEventListener("click", function () {
+        if (sidebar.classList.contains("mobile-sidebar-open")) {
+            closeMobileMenu();
+        } else {
+            openMobileMenu();
+        }
+    });
+
+    overlay.addEventListener("click", closeMobileMenu);
+
+    navigationLinks.forEach(function (link) {
+        link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeMobileMenu();
+        }
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 800) {
+            closeMobileMenu();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

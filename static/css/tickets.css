@@ -1,0 +1,504 @@
+/* TICKET DETAILS MODAL */
+
+.ticket-details-modal {
+    max-width: 760px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 15px;
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+.ticket-details-modal .modal-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.ticket-details-modal .modal-header h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.ticket-details-modal .modal-header p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* TICKET STATUS */
+
+.ticket-detail-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f7f9fc;
+    border: 1px solid #edf0f5;
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+}
+
+.ticket-detail-status > span:first-child {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* DETAIL SECTIONS */
+
+.detail-section {
+    margin-bottom: 22px;
+}
+
+.detail-section h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #24344d;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.detail-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 13px;
+    min-width: 0;
+}
+
+.detail-field span {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.detail-field strong {
+    font-size: 12px;
+    font-weight: 600;
+    color: #33435d;
+    overflow-wrap: anywhere;
+}
+
+.description-field p {
+    background: #f7f9fc;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 13px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #536176;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* AI SUMMARY */
+
+.ai-summary-panel {
+    background: #f0f5ff;
+    border: 1px solid #dce7ff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 23px;
+}
+
+.ai-summary-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 13px;
+}
+
+.ai-summary-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #4169e1;
+    color: white;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.ai-summary-heading h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #284b9b;
+}
+
+.ai-summary-heading p {
+    font-size: 10px;
+    color: #7185b1;
+    margin-top: 4px;
+}
+
+#detailAISummary {
+    color: #34496e;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* AGENT ASSIST RECOMMENDATION */
+
+.ai-recommendation-panel {
+    background: #f8f6ff;
+    border: 1px solid #e5ddff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 23px;
+}
+
+.ai-recommendation-panel .ai-summary-icon {
+    background: #7653c8;
+}
+
+.ai-recommendation-panel .ai-summary-heading h3 {
+    color: #51369b;
+}
+
+.ai-recommendation-panel .ai-summary-heading p {
+    color: #8576ae;
+}
+
+#recommendationPlaceholder {
+    background: #ffffff;
+    border: 1px dashed #d8cef3;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    color: #665b80;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.recommendation-item {
+    background: #ffffff;
+    border: 1px solid #e8e2f5;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.recommendation-item h4 {
+    color: #51369b;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.recommendation-item p {
+    color: #536176;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#generateRecommendationButton {
+    width: 100%;
+    margin-top: 5px;
+}
+
+#generateRecommendationButton:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* STATUS UPDATE */
+
+.status-update-section {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-bottom: 0;
+}
+
+.status-update-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-update-controls select {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    color: var(--text);
+    font-size: 12px;
+    outline: none;
+}
+
+.status-update-controls select:focus {
+    border-color: var(--primary);
+}
+
+.status-update-controls button {
+    white-space: nowrap;
+}
+
+#statusUpdateMessage {
+    font-size: 11px;
+    margin-top: 10px;
+    min-height: 15px;
+    color: var(--success);
+}
+
+/* MODAL SCROLLBAR */
+
+.ticket-details-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ticket-details-modal::-webkit-scrollbar-thumb {
+    background: #cbd3df;
+    border-radius: 10px;
+}
+
+.ticket-details-modal::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* TICKET ACTION BUTTONS */
+
+.ticket-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.ticket-actions .view-button,
+.ticket-actions .delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ticket-actions .view-button {
+    color: #4169e1;
+    background: #eaf0ff;
+}
+
+.ticket-actions .view-button:hover {
+    background: #dce6ff;
+}
+
+.ticket-actions .delete-button {
+    color: #dc4c4c;
+    background: #ffebeb;
+}
+
+.ticket-actions .delete-button:hover {
+    color: white;
+    background: #dc4c4c;
+}
+
+/* DELETE CONFIRMATION MODAL */
+
+.delete-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 25, 45, 0.6);
+    backdrop-filter: blur(3px);
+}
+
+.delete-modal-overlay.active {
+    display: flex;
+}
+
+.delete-confirm-modal {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalAppear 0.2s ease;
+}
+
+.delete-warning-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #ffebeb;
+    color: #dc4c4c;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.delete-confirm-modal h2 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.delete-confirm-modal p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.delete-ticket-number {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: #f3f5f9;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* DELETE MODAL BUTTONS */
+
+.delete-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.delete-modal-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 125px;
+    height: 43px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.1px;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.15s ease,
+                box-shadow 0.2s ease;
+}
+
+.cancel-delete-button {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #d5dce7;
+}
+
+.cancel-delete-button:hover {
+    background: #f5f7fa;
+    border-color: #aeb9c9;
+    color: #202b3c;
+}
+
+.confirm-delete-button {
+    background: #dc4c4c;
+    color: #ffffff;
+    border: 1px solid #dc4c4c;
+    box-shadow: 0 2px 5px rgba(220, 76, 76, 0.15);
+}
+
+.confirm-delete-button:hover {
+    background: #c93636;
+    border-color: #c93636;
+    box-shadow: 0 4px 10px rgba(220, 76, 76, 0.2);
+}
+
+.cancel-delete-button:active,
+.confirm-delete-button:active {
+    transform: scale(0.97);
+}
+
+.cancel-delete-button:focus-visible,
+.confirm-delete-button:focus-visible {
+    outline: 3px solid rgba(65, 105, 225, 0.25);
+    outline-offset: 3px;
+}
+
+.confirm-delete-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    box-shadow: none;
+}
+
+/* TOAST NOTIFICATIONS */
+
+.toast-container {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.custom-toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 260px;
+    max-width: 360px;
+    padding: 15px 18px;
+    border-radius: 9px;
+    background: white;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.13);
+    border-left: 4px solid var(--success);
+    color: var(--text);
+    font-size: 12px;
+    animation: toastAppear 0.25s ease;
+}
+
+.custom-toast.error {
+    border-left-color: var(--danger);
+}
+
+.toast-icon {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.custom-toast.success .toast-icon {
+    color: var(--success);
+}
+
+.custom-toast.error .toast-icon {
+    color: var(--danger);
+}
+
+@keyframes toastAppear {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
