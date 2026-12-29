@@ -30,19 +30,18 @@ CognifyAI is an AI-powered customer support management application built with Fl
 
 ```text
 CognifyAI/
-│
 ├── ai_engine/
 ├── automation/
 ├── backend/
 ├── database/
 ├── docs/
-├── frontend/
 ├── static/
 │   ├── css/
 │   └── js/
 ├── templates/
-├── .env
 ├── .gitignore
+├── app.py
+├── config.py
 ├── requirements.txt
 └── README.md
 ```
@@ -52,7 +51,7 @@ CognifyAI/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sheshi123-eng/CognifyAI.git
 cd CognifyAI
 ```
 
@@ -94,22 +93,16 @@ python -c "from database.db import initialize_database; initialize_database()"
 
 ### 6. Run the application
 
-Use the Flask startup command configured in your project. For the current local setup:
-
 ```bash
 python app.py
 ```
 
-Open:
-
-```text
-http://127.0.0.1:5000
-```
+Open `http://127.0.0.1:5000` in your browser.
 
 ## Security
 
-- API keys and secret values should be stored in environment variables.
-- The `.env` file, virtual environment, and local database files should not be committed to GitHub.
+- Store API keys and secret values in environment variables.
+- Never commit `.env` files, virtual environments, or local database files.
 
 ## Project Status
 
